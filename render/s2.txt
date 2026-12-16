@@ -1,0 +1,6 @@
+/downloads/designs/marsa/a.html|home|390|844|/downloads/designs/out/y_home.png
+/downloads/designs/marsa/a.html|list|390|844|/downloads/designs/out/y_list.png
+/downloads/designs/marsa/a.html|details|390|844|/downloads/designs/out/y_details.png
+/downloads/designs/marsa/b.html|booking|390|844|/downloads/designs/out/y_booking.png
+/downloads/designs/marsa/b.html|payment|390|844|/downloads/designs/out/y_payment.png
+/downloads/designs/marsa/b.html|done|390|844|/downloads/designs/out/y_done.png

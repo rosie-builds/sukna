@@ -1,0 +1,3 @@
+/downloads/designs/masar/admin.html|season|1440|900|/downloads/designs/out/a_masar_season.png
+/downloads/designs/marsa/admin.html|season|1440|900|/downloads/designs/out/a_marsa_season.png
+/downloads/designs/sakna/admin.html|season|1440|900|/downloads/designs/out/a_sakna_season.png

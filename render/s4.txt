@@ -1,0 +1,6 @@
+/downloads/designs/masar/admin.html|admin|1440|900|/downloads/designs/out/a_masar.png
+/downloads/designs/masar/admin.html|orders|1440|900|/downloads/designs/out/a_masar_orders.png
+/downloads/designs/marsa/admin.html|admin|1440|900|/downloads/designs/out/a_marsa.png
+/downloads/designs/marsa/admin.html|orders|1440|900|/downloads/designs/out/a_marsa_orders.png
+/downloads/designs/sakna/admin.html|admin|1440|900|/downloads/designs/out/a_sakna.png
+/downloads/designs/sakna/admin.html|orders|1440|900|/downloads/designs/out/a_sakna_orders.png

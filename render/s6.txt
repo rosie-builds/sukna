@@ -1,0 +1,9 @@
+/downloads/designs/masar/admin.html|prod|1440|900|/downloads/designs/out/a_masar_prod.png
+/downloads/designs/masar/admin.html|trash|1440|900|/downloads/designs/out/a_masar_trash.png
+/downloads/designs/marsa/admin.html|prod|1440|900|/downloads/designs/out/a_marsa_prod.png
+/downloads/designs/marsa/admin.html|trash|1440|900|/downloads/designs/out/a_marsa_trash.png
+/downloads/designs/sakna/admin.html|prod|1440|900|/downloads/designs/out/a_sakna_prod.png
+/downloads/designs/sakna/admin.html|trash|1440|900|/downloads/designs/out/a_sakna_trash.png
+/downloads/designs/masar/admin.html|orders|1440|900|/downloads/designs/out/a_masar_orders.png
+/downloads/designs/marsa/admin.html|orders|1440|900|/downloads/designs/out/a_marsa_orders.png
+/downloads/designs/sakna/admin.html|orders|1440|900|/downloads/designs/out/a_sakna_orders.png

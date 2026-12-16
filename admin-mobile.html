@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:#DDE3EE}
+.scr{background:#F7F5F2}
+.mo-appbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;flex:0 0 auto;background:#fff;border-bottom:1px solid #E9E4DC;}
+.mo-title{font-size:15.5px;font-weight:700;font-family:'El Messiri','IBM Plex Sans Arabic',sans-serif;font-size:17px;font-weight:700}
+.mo-icb{width:34px;height:34px;border-radius:11px;background:#F0EAE1;display:grid;place-items:center;color:#12161A}
+.mo-search{height:44px;border-radius:14px;background:#fff;border:1px solid #E9E4DC;display:flex;align-items:center;gap:9px;padding:0 13px;font-size:12px;color:#7B8480}
+.mo-chips{display:flex;gap:7px;margin-top:11px;overflow:hidden;position:relative}
+.mo-chips:after{content:"";position:absolute;left:-2px;top:0;bottom:0;width:30px;background:linear-gradient(to right,#F7F5F2 15%,transparent);pointer-events:none}
+.mo-chip{height:31px;padding:0 9px;border-radius:10px;background:#fff;border:1px solid #E9E4DC;display:inline-flex;align-items:center;font-size:10.5px;font-weight:600;color:#12161A;white-space:nowrap}
+.mo-chip.on{background:#1F5E4B;border-color:#1F5E4B;color:#fff}
+.mo-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:9px;padding-top:12px}
+.mo-card{background:#fff;border-radius:17px;padding:11px 13px;box-shadow:0 6px 18px rgba(12,20,40,.055);border:1px solid #E9E4DC}
+.mo-id{font-size:11.5px;font-weight:700;color:#1F5E4B;direction:ltr}
+.mo-pill{height:21px;padding:0 8px;border-radius:7px;font-size:10px;font-weight:700;display:inline-flex;align-items:center}
+.mo-cust{font-size:12.5px;font-weight:700}
+.mo-ph{font-size:10.5px;color:#7B8480;direction:ltr}
+.mo-svc{font-size:11.5px;color:#12161A;font-weight:600}
+.mo-svc2{font-size:10.5px;color:#7B8480}
+.mo-tot{font-size:13.5px;font-weight:700;}
+.mo-more{font-size:10.5px;font-weight:700;color:#1F5E4B}
+.mo-sep{height:1px;background:#E9E4DC;margin:9px 0 8px}
+.mo-foot{text-align:center;font-size:10px;color:#7B8480;padding:2px 0 0}
+
+.mo-tabbar{height:70px;margin-top:auto;background:#F0EAE1;border-top:1px solid #E3DCCF;display:flex;align-items:flex-start;justify-content:space-around;flex:0 0 auto;padding-top:9px}
+.mo-tabbar .t{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:#7B8480;font-weight:600}
+.mo-tabbar .t .ico{display:flex}
+.mo-tabbar .t.on{color:#1F5E4B;font-weight:700}
+.mo-tabbar svg{width:21px;height:21px}
+.mo-tabbar .bar{display:none}
+.mo-tabbar .t.on .bar{display:block;width:18px;height:3px;border-radius:2px;background:#1F5E4B;margin-top:2px}
+.mo-tabbar .dot{display:none}
+</style></head><body>
+<section class="scr on" id="moborders">
+  <div class="sb"><span>9:41</span><span class="ic"><span class="bars"><i></i><i></i><i></i><i></i></span><span class="batt"></span></span></div>
+  <div class="mo-appbar">
+    <div class="row gap10"><div class="mo-icb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div><div class="mo-title">الطلبات والمعاينات</div></div>
+    <div class="row gap8"><div class="mo-icb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 00-6 6c0 4.2 6 12 6 12s6-7.8 6-12a6 6 0 00-6-6z"/><circle cx="12" cy="9" r="2"/></svg></div><div class="mo-icb"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div></div>
+  </div>
+  <div class="pad" style="padding-top:12px">
+    <div class="mo-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><span>ابحث برقم الطلب أو اسم العميل</span></div>
+    <div class="mo-chips"><div class="mo-chip on">الكل · 126</div><div class="mo-chip">معاينة مؤكدة</div><div class="mo-chip">بانتظار التأكيد</div><div class="mo-chip">تمت المعاينة</div></div>
+  </div>
+  <div class="pad mo-list"><div class="mo-card">
+      <div class="row between"><div class="mo-id">SK-2841</div><span class="mo-pill" style="background:#E8F1EC;color:#1F5E4B">معاينة مؤكدة</span></div>
+      <div class="row between" style="margin-top:5px"><div class="mo-cust">محمد غانم</div><div class="mo-ph">01012345678</div></div>
+      <div class="mo-sep"></div>
+      <div class="row between"><div><div class="mo-svc">شقة 3 غرف · Palm Hills</div><div class="mo-svc2">التجمع الخامس · 160 م² · للبيع</div></div><div style="text-align:left"><div class="mo-svc2">16 ديسمبر</div><div class="mo-tot">4,200,000 ج.م</div></div></div>
+    </div><div class="mo-card">
+      <div class="row between"><div class="mo-id">SK-2840</div><span class="mo-pill" style="background:#FBF0E4;color:#A9660E">بانتظار التأكيد</span></div>
+      <div class="row between" style="margin-top:5px"><div class="mo-cust">سارة عبد الله</div><div class="mo-ph">01123456789</div></div>
+      <div class="mo-sep"></div>
+      <div class="row between"><div><div class="mo-svc">روف بزنس · جاردينيا</div><div class="mo-svc2">الشيخ زايد · 185 م² · للإيجار</div></div><div style="text-align:left"><div class="mo-svc2">16 ديسمبر</div><div class="mo-tot">5,600,000 ج.م</div></div></div>
+    </div><div class="mo-card">
+      <div class="row between"><div class="mo-id">SK-2839</div><span class="mo-pill" style="background:#E8F1EC;color:#1F5E4B">معاينة مؤكدة</span></div>
+      <div class="row between" style="margin-top:5px"><div class="mo-cust">أحمد سمير</div><div class="mo-ph">01234567890</div></div>
+      <div class="mo-sep"></div>
+      <div class="row between"><div><div class="mo-svc">شقة 2 غرف · ميفيدا</div><div class="mo-svc2">العاصمة الإدارية · 118 م² · للبيع</div></div><div style="text-align:left"><div class="mo-svc2">15 ديسمبر</div><div class="mo-tot">3,150,000 ج.م</div></div></div>
+    </div><div class="mo-card">
+      <div class="row between"><div class="mo-id">SK-2838</div><span class="mo-pill" style="background:#EFE9E0;color:#7A5230">تمت المعاينة</span></div>
+      <div class="row between" style="margin-top:5px"><div class="mo-cust">نورهان فؤاد</div><div class="mo-ph">01555667788</div></div>
+      <div class="mo-sep"></div>
+      <div class="row between"><div><div class="mo-svc">شقة 3 غرف · سوديك</div><div class="mo-svc2">التجمع الخامس · 150 م² · للبيع</div></div><div style="text-align:left"><div class="mo-svc2">15 ديسمبر</div><div class="mo-tot">4,850,000 ج.م</div></div></div>
+    </div><div class="mo-foot">عرض 1–4 من 126</div></div>
+  <div class="mo-tabbar"><div class="t"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span><span class="lbl">نظرة عامة</span><span class="bar"></span><span class="dot"></span></div><div class="t on"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></span><span class="lbl">الطلبات</span><span class="bar"></span><span class="dot"></span></div><div class="t"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></span><span class="lbl">الوحدات</span><span class="bar"></span><span class="dot"></span></div><div class="t"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg></span><span class="lbl">العملاء</span><span class="bar"></span><span class="dot"></span></div></div>
+</section>
+</body></html>

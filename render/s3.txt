@@ -1,0 +1,7 @@
+/downloads/designs/sakna/a.html|home|390|844|/downloads/designs/out/r_home.png
+/downloads/designs/sakna/a.html|results|390|844|/downloads/designs/out/r_results.png
+/downloads/designs/sakna/a.html|map|390|844|/downloads/designs/out/r_map.png
+/downloads/designs/sakna/b.html|details|390|844|/downloads/designs/out/r_details.png
+/downloads/designs/sakna/b.html|booking|390|844|/downloads/designs/out/r_booking.png
+/downloads/designs/sakna/d.html|dhome|1440|900|/downloads/designs/out/rd_home.png
+/downloads/designs/sakna/d.html|dresults|1440|900|/downloads/designs/out/rd_results.png

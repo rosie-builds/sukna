@@ -1,0 +1,9 @@
+/downloads/designs/masar/a.html|home|390|844|/downloads/designs/out/m_home.png
+/downloads/designs/masar/a.html|results|390|844|/downloads/designs/out/m_results.png
+/downloads/designs/masar/a.html|details|390|844|/downloads/designs/out/m_details.png
+/downloads/designs/masar/b.html|seat|390|844|/downloads/designs/out/m_seat.png
+/downloads/designs/masar/b.html|checkout|390|844|/downloads/designs/out/m_checkout.png
+/downloads/designs/masar/b.html|hotels|390|844|/downloads/designs/out/m_hotels.png
+/downloads/designs/masar/b.html|packages|390|844|/downloads/designs/out/m_packages.png
+/downloads/designs/masar/d.html|dhome|1440|900|/downloads/designs/out/d_home.png
+/downloads/designs/masar/d.html|dresults|1440|900|/downloads/designs/out/d_results.png

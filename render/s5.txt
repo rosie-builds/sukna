@@ -1,0 +1,3 @@
+/downloads/designs/masar/mob.html|moborders|390|844|/downloads/designs/out/mo_masar.png
+/downloads/designs/marsa/mob.html|moborders|390|844|/downloads/designs/out/mo_marsa.png
+/downloads/designs/sakna/mob.html|moborders|390|844|/downloads/designs/out/mo_sakna.png

@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:#E9EDF4}
+.scr{width:1440px;height:900px;background:var(--bg);flex-direction:row;display:none}
+.scr.on{display:flex}
+.side{width:238px;flex:0 0 auto;background:linear-gradient(180deg,#12362B,#1B4B3C);color:#fff;padding:20px 16px;display:flex;flex-direction:column}
+.side .logo{color:#fff;font-size:20px;margin-bottom:22px}
+.side .mark{background:#fff;color:var(--green);box-shadow:none}
+.mi{display:flex;align-items:center;gap:10px;height:42px;padding:0 12px;border-radius:11px;font-size:12.5px;font-weight:500;color:#A9C4B8;margin-bottom:4px}
+.mi.on{background:rgba(168,224,201,.16);color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px rgba(168,224,201,.35)}
+.mi svg{width:16px;height:16px;opacity:.9}
+.side .foot{margin-top:auto;background:rgba(255,255,255,.08);border-radius:14px;padding:11px}
+.main{flex:1;overflow:hidden;display:flex;flex-direction:column}
+.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;flex:0 0 auto}
+.body{padding:18px 26px 0;overflow:hidden}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.kpi{background:#fff;border-radius:16px;padding:13px 15px;box-shadow:0 8px 20px rgba(18,22,26,.06)}
+.kpi .t{font-size:10.5px;color:var(--muted)}
+.kpi .n{font-size:20px;font-weight:700;margin-top:6px;direction:ltr;text-align:right}
+.kpi .d{font-size:9.5px;font-weight:600;margin-top:6px}
+.up{color:#1F5E4B}.down{color:#C0392B}
+.panel{background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(18,22,26,.06);padding:14px 16px}
+.chart{display:flex;align-items:flex-end;gap:10px;height:206px;margin-top:10px}
+.chart .b{flex:1;background:linear-gradient(180deg,#2C7A62,#1F5E4B);border-radius:7px 7px 3px 3px}
+.chart .b.mut{background:#E7EDE9}
+.lbl{display:flex;gap:10px;margin-top:7px}
+.lbl span{flex:1;text-align:center;font-size:9.5px;color:#9AA39F}
+table{width:100%;border-collapse:collapse}
+th{font-size:10.5px;color:#9AA39F;font-weight:600;text-align:right;padding:11px 12px;background:#F7F5F2}
+td{font-size:11.5px;padding:13px 12px;border-top:1px solid #F1EEE8}
+.chip{height:34px;padding:0 14px;border-radius:11px;background:#fff;border:1px solid var(--line);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#3E4A46;white-space:nowrap}
+.chip.act{background:var(--green);border-color:var(--green);color:#fff}
+.pill{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:7px;font-size:9.5px;font-weight:600}
+.pg{background:#E8F2EE;color:#1F5E4B}.po{background:#FBF0E2;color:#A45E2B}.pb{background:#EEF1F4;color:#4B5551}.pr{background:#FBECEA;color:#B03A2E}
+.seg{display:flex;background:#F1EFEA;border-radius:12px;padding:3px;gap:3px}
+.seg .s{flex:1;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600;color:#6E7773}
+.seg .s.on{background:#fff;color:var(--green);box-shadow:0 2px 8px rgba(18,22,26,.09)}
+.od{width:318px;flex:0 0 auto;background:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(18,22,26,.06);padding:15px;height:fit-content}
+.tl{display:flex;gap:9px;margin-bottom:11px}
+.tl .dot{width:9px;height:9px;border-radius:50%;background:var(--green);margin-top:4px;flex:0 0 auto}
+.tl .dot.off{background:#E4DED3}
+.dash{border-top:1.5px dashed #E9E4DC}
+
+.pimg{width:100px;height:100px;border-radius:14px;background-size:cover;background-position:center;border:1px solid var(--line);position:relative;flex:0 0 auto}
+.pimg.add{border:1.5px dashed #C9D3E6;background:#F8FAFD;display:grid;place-items:center;color:#95A0B8;font-size:10px;text-align:center;line-height:1.5}
+.fld{height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:11.5px;color:var(--ink)}
+.fld.ph{color:#A3ADBE}
+.lab2{font-size:10.5px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.ta{height:70px;border-radius:11px;border:1px solid var(--line);background:#fff;padding:9px 12px;font-size:11.5px;color:#8A94A8;line-height:1.75}
+.seg{display:flex;gap:6px}
+.seg .s{height:32px;padding:0 13px;border-radius:9px;border:1px solid var(--line);font-size:11px;font-weight:600;display:flex;align-items:center;color:#3B4460;background:#fff}
+.sw{width:38px;height:22px;border-radius:20px;position:relative;flex:0 0 auto}
+.sw:after{content:"";position:absolute;top:2.5px;right:2.5px;width:17px;height:17px;border-radius:50%;background:#fff}
+.prev{border-radius:15px;overflow:hidden;border:1px solid var(--line)}
+.src{font-size:9.5px;font-weight:700;padding:3px 7px;border-radius:6px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.thmb{width:34px;height:34px;border-radius:10px;background-size:cover;background-position:center;flex:0 0 auto}
+.act1{height:28px;padding:0 10px;border-radius:8px;font-size:10px;font-weight:700;display:inline-flex;align-items:center}
+
+.cmp{background:#fff;border-radius:16px;padding:13px 14px;box-shadow:0 8px 20px rgba(11,26,58,.06);display:flex;flex-direction:column;overflow:hidden}
+.cmp .per{font-size:10.5px;color:#6B7691;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp .bar{height:6px;border-radius:6px;background:#EEF1F8;overflow:hidden;margin-top:10px;direction:rtl}
+#season .fld{border:1px solid #E2E8F4;box-shadow:0 1px 2px rgba(11,26,58,.03)}
+.cmp .bar i{display:block;height:100%;border-radius:6px}
+.cmp .bar.dash{background:repeating-linear-gradient(90deg,#E7EBF3 0 5px,transparent 5px 9px)}
+.cmp .th{display:flex;gap:6px;margin-top:auto;align-items:center}
+.cmp .th .im{width:38px;height:38px;border-radius:10px;background-size:cover;background-position:center;border:1px solid var(--line)}
+.cmp .th .more{width:38px;height:38px;border-radius:10px;background:#F2F5FA;display:grid;place-items:center;font-size:9.5px;color:#6B7691;font-weight:700}
+.pill.n{background:#F0F2F7;color:#8A94AB}
+.excl{display:inline-flex;align-items:center;gap:6px;height:29px;padding:0 9px;border-radius:9px;background:#F5F7FB;font-size:10px;color:#3B4460;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.sw{width:38px;height:22px;border-radius:20px;position:relative;flex:0 0 auto}
+.sw i{position:absolute;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+</style></head>
+<body>
+
+<!-- S1. ADMIN HOME -->
+<section class="scr" id="admin">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5h-3V21h-5v-6H11v6H6V10.5H3L12 3z"/></svg></span>سُكنى</div>
+    <div class="mi on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نظرة عامة</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>الطلبات والمعاينات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>الوحدات</div>
+    <div class="mi" data-season><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12.2V5a2 2 0 012-2h7.2a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="7.6" cy="7.6" r="1.5"/></svg>المواسم والخصومات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>العملاء والمستشارين</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6h7v14M13 20V9h7v11"/></svg>المشاريع والمناطق</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9 2 2 0 11-2.8 2.8 1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2 2 2 0 11-2.8-2.8A1.7 1.7 0 003 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9 2 2 0 112.8-2.8A1.7 1.7 0 0010 4.2a2 2 0 114 0 1.7 1.7 0 002.9 1.2 2 2 0 112.8 2.8A1.7 1.7 0 0021 11a2 2 0 110 4z"/></svg>الإعدادات</div>
+    <div class="foot"><div class="b" style="font-size:11.5px">أحمد سليم · مدير</div><div class="xs" style="color:#A9C4B8;margin-top:3px;line-height:1.7">9 معاينات مؤكدة بكرة · 2 محتاجة تأكيد</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div><div class="h1" style="font-size:18px">نظرة عامة</div><div class="xs mut">الأربعاء 16 ديسمبر · آخر تحديث 12:04 م</div></div>
+      <div class="row gap10"><div style="height:36px;padding:0 14px;border-radius:11px;background:#F2F0EC;display:flex;align-items:center;font-size:11.5px;color:#6E7773;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>ابحث عن وحدة أو عميل</div><div style="height:36px;padding:0 14px;border-radius:11px;background:var(--green);color:#fff;display:flex;align-items:center;font-size:11.5px;font-weight:600">+ إضافة وحدة</div><div style="width:36px;height:36px;border-radius:11px;background:url(assets/balcony1.jpg) center/cover"></div></div>
+    </div>
+
+    <div class="body">
+      <div class="kpis">
+        <div class="kpi"><div class="t">مبيعات اليوم</div><div class="n">4,200,000 <span style="font-size:10.5px;font-weight:500;color:#9AA39F">ج.م</span></div><div class="d up">↑ وحدة واحدة</div></div>
+        <div class="kpi"><div class="t">مبيعات الشهر</div><div class="n">38,600,000 <span style="font-size:10.5px;font-weight:500;color:#9AA39F">ج.م</span></div><div class="d up">↑ 11.8% عن نوفمبر</div></div>
+        <div class="kpi"><div class="t">عدد الطلبات (الشهر)</div><div class="n">126</div><div class="d up">↑ 18 طلب</div></div>
+        <div class="kpi"><div class="t">متوسط سعر الوحدة</div><div class="n">5,120,000 <span style="font-size:10.5px;font-weight:500;color:#9AA39F">ج.م</span></div><div class="d up">↑ 3.4%</div></div>
+        <div class="kpi"><div class="t">وحدات جديدة</div><div class="n">14</div><div class="d down">5 محتاجة صور</div></div>
+      </div>
+
+      <div style="display:flex;gap:14px;margin-top:14px">
+        <div class="panel" style="flex:1.6">
+          <div class="row between"><div><div class="b" style="font-size:13px">قيمة المبيعات آخر 7 أيام</div><div class="xs mut">إجمالي 12,400,000 ج.م · 9 وحدات</div></div><div class="seg" style="width:190px"><div class="s on">أسبوع</div><div class="s">شهر</div></div></div>
+          <div class="chart">
+            <div class="b mut" style="height:38%"></div><div class="b" style="height:58%"></div><div class="b mut" style="height:44%"></div><div class="b" style="height:88%"></div><div class="b mut" style="height:52%"></div><div class="b" style="height:74%"></div><div class="b" style="height:64%"></div>
+          </div>
+          <div class="lbl"><span>الخميس</span><span>الجمعة</span><span>السبت</span><span>الأحد</span><span>الاثنين</span><span>الثلاثاء</span><span>الأربعاء</span></div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="row between"><div class="b" style="font-size:13px">تنبيهات تشغيلية</div><span class="xs" style="color:var(--green);font-weight:600">الكل</span></div>
+          <div style="margin-top:10px">
+            <div class="row between" style="padding:8px 0;border-bottom:1px solid #F1EEE8"><span class="xs">طلبات معاينة بانتظار تأكيد</span><span class="pill po">9 طلبات</span></div>
+            <div class="row between" style="padding:8px 0;border-bottom:1px solid #F1EEE8"><span class="xs">وحدات بأسعار غير محدّثة</span><span class="pill pb">7 وحدات</span></div>
+            <div class="row between" style="padding:8px 0;border-bottom:1px solid #F1EEE8"><span class="xs">وحدات بدون صور</span><span class="pill pr">5 وحدات</span></div>
+            <div class="row between" style="padding:8px 0"><span class="xs">مستشارين فوق الحمل</span><span class="pill pb">2 مستشارين</span></div>
+          </div>
+          <div class="dash" style="margin:10px 0"></div>
+          <div class="xs mut">أكثر منطقة طلباً</div>
+          <div class="row between" style="margin-top:6px"><div class="row gap8"><div style="width:34px;height:34px;border-radius:11px;background:url(assets/apt2.jpg) center/cover"></div><div><div class="b" style="font-size:11.5px">التجمع الخامس</div><div class="xs mut">68 طلب · 21,400,000 ج.م</div></div></div><span class="pill pg">+16%</span></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px">
+        <div class="row between" style="margin-bottom:8px"><div class="b" style="font-size:13px">آخر الطلبات</div><span class="xs" style="color:var(--green);font-weight:600">عرض الكل</span></div>
+        <table>
+          <tr><th>رقم الطلب</th><th>العميل</th><th>الوحدة</th><th>التاريخ</th><th>السعر</th><th>الحالة</th></tr>
+          <tr><td class="b" style="direction:ltr;text-align:right">SK-2841</td><td>محمد غانم</td><td>شقة 3 غرف · بالم هيلز</td><td class="mut">16 ديسمبر</td><td class="b">4,200,000 ج.م</td><td><span class="pill pg">معاينة مؤكدة</span></td></tr>
+          <tr><td class="b" style="direction:ltr;text-align:right">SK-2840</td><td>سارة عبد الله</td><td>روف بتراس · جاردينيا</td><td class="mut">16 ديسمبر</td><td class="b">5,600,000 ج.م</td><td><span class="pill po">بانتظار التأكيد</span></td></tr>
+          <tr><td class="b" style="direction:ltr;text-align:right">SK-2839</td><td>أحمد سمير</td><td>شقة 2 غرف · ميفيدا</td><td class="mut">15 ديسمبر</td><td class="b">3,150,000 ج.م</td><td><span class="pill pg">معاينة مؤكدة</span></td></tr>
+                  <tr><td class="b" style="direction:ltr;text-align:right">SK-2838</td><td>نورهان فؤاد</td><td>شقة 3 غرف · سوديك</td><td><span class="mut">15 ديسمبر</span></td><td><span class="b">4,850,000 ج.م</span></td><td><span class="pill pb">تمت المعاينة</span></td></tr>
+          <tr><td class="b" style="direction:ltr;text-align:right">SK-2837</td><td>خالد منصور</td><td>فيلا · الشيخ زايد</td><td><span class="mut">14 ديسمبر</span></td><td><span class="b">11,500,000 ج.م</span></td><td><span class="pill pr">ملغي</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- S2. ADMIN ORDERS -->
+<section class="scr" id="orders">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5h-3V21h-5v-6H11v6H6V10.5H3L12 3z"/></svg></span>سُكنى</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نظرة عامة</div>
+    <div class="mi on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>الطلبات والمعاينات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>الوحدات</div>
+    <div class="mi" data-season><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12.2V5a2 2 0 012-2h7.2a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="7.6" cy="7.6" r="1.5"/></svg>المواسم والخصومات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>العملاء والمستشارين</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6h7v14M13 20V9h7v11"/></svg>المشاريع والمناطق</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9 2 2 0 11-2.8 2.8 1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2 2 2 0 11-2.8-2.8A1.7 1.7 0 003 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9 2 2 0 112.8-2.8A1.7 1.7 0 0010 4.2a2 2 0 114 0 1.7 1.7 0 002.9 1.2 2 2 0 112.8 2.8A1.7 1.7 0 0021 11a2 2 0 110 4z"/></svg>الإعدادات</div>
+    <div class="foot"><div class="b" style="font-size:11.5px">صلاحيات</div><div class="xs" style="color:#A9C4B8;margin-top:3px;line-height:1.7">أنت مدير · 6 مستشارين في الفريق</div></div>
+  </aside>
+
+  <div class="main">
+    <div class="top">
+      <div><div class="h1" style="font-size:18px">الطلبات والمعاينات</div><div class="xs mut">126 طلب هذا الشهر · 11 اليوم</div></div>
+      <div class="row gap10"><div style="height:36px;padding:0 14px;border-radius:11px;background:#F2F0EC;display:flex;align-items:center;font-size:11.5px;color:#6E7773;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>ابحث برقم الطلب أو اسم العميل</div><div style="height:36px;padding:0 14px;border-radius:11px;border:1.4px solid var(--line);display:flex;align-items:center;font-size:11.5px;font-weight:600">تصدير Excel</div></div>
+    </div>
+
+    <div class="body" style="display:flex;gap:14px">
+      <div style="flex:1;overflow:hidden">
+        <div class="row gap8" style="margin-bottom:12px"><div class="chip act">الكل · 126</div><div class="chip">معاينة مؤكدة · 64</div><div class="chip">بانتظار التأكيد · 31</div><div class="chip">تمت المعاينة · 22</div><div class="chip">ملغي · 9</div></div>
+        <div class="panel" style="padding:0;overflow:hidden">
+          <table>
+            <tr><th style="padding:11px 12px">رقم الطلب</th><th>العميل</th><th>الوحدة</th><th>التاريخ</th><th>السعر</th><th>المصدر</th><th>الحالة</th><th></th></tr>
+            <tr style="background:#FBFAF8"><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2841</td><td>محمد غانم<br><span class="xs mut">01012345678</span></td><td>شقة 3 غرف · بالم هيلز<br><span class="xs mut">التجمع الخامس · 160 م²</span></td><td class="mut">16 ديسمبر<br><span class="xs mut">11:00 ص</span></td><td class="b">4,200,000 ج.م</td><td><span class="src" style="background:#E7F9F1;color:#00875F">واتساب</span></td><td><span class="pill pg">معاينة مؤكدة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+            <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2840</td><td>سارة عبد الله<br><span class="xs mut">01123456789</span></td><td>روف بتراس · جاردينيا<br><span class="xs mut">التجمع الخامس · 185 م²</span></td><td class="mut">16 ديسمبر<br><span class="xs mut">2:00 م</span></td><td class="b">5,600,000 ج.م</td><td><span class="src" style="background:#EAF0FF;color:#1250F0">الموقع</span></td><td><span class="pill po">بانتظار التأكيد</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+            <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2839</td><td>أحمد سمير<br><span class="xs mut">01234567890</span></td><td>شقة 2 غرف · ميفيدا<br><span class="xs mut">التجمع الأول · 118 م²</span></td><td class="mut">15 ديسمبر<br><span class="xs mut">4:30 م</span></td><td class="b">3,150,000 ج.م</td><td><span class="src" style="background:#E7F9F1;color:#00875F">واتساب</span></td><td><span class="pill pg">معاينة مؤكدة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+            <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2838</td><td>نورهان فؤاد<br><span class="xs mut">01555667788</span></td><td>شقة 3 غرف · سوديك<br><span class="xs mut">التجمع الخامس · 150 م²</span></td><td class="mut">15 ديسمبر<br><span class="xs mut">6:00 م</span></td><td class="b">4,850,000 ج.م</td><td><span class="src" style="background:#EAF0FF;color:#1250F0">الموقع</span></td><td><span class="pill pb">تمت المعاينة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+            <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2837</td><td>خالد منصور<br><span class="xs mut">01099887766</span></td><td>فيلا مستقلة · الشيخ زايد<br><span class="xs mut">320 م²</span></td><td class="mut">14 ديسمبر<br><span class="xs mut">12:30 م</span></td><td class="b">11,500,000 ج.م</td><td><span class="src" style="background:#E7F9F1;color:#00875F">واتساب</span></td><td><span class="pill pr">ملغي</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+                    <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2836</td><td>هبة صلاح<br><span class="xs mut">01277889900</span></td><td>شقة 3 غرف · بالم هيلز<br><span class="xs mut">التجمع الخامس · 160 م²</span></td><td><span class="mut">14 ديسمبر<br><span class="xs mut">11:00 ص</span></span></td><td><span class="b">4,200,000 ج.م</span></td><td><span class="src" style="background:#EAF0FF;color:#1250F0">الموقع</span></td><td><span class="pill pg">معاينة مؤكدة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+          <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2835</td><td>منى حسن<br><span class="xs mut">01112223334</span></td><td>شقة 2 غرف · ميفيدا<br><span class="xs mut">التجمع الأول · 118 م²</span></td><td><span class="mut">14 ديسمبر<br><span class="xs mut">9:30 ص</span></span></td><td><span class="b">3,150,000 ج.م</span></td><td><span class="src" style="background:#E7F9F1;color:#00875F">واتساب</span></td><td><span class="pill po">بانتظار التأكيد</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+          <tr><td class="b" style="padding:11px 12px;direction:ltr;text-align:right">SK-2834</td><td>عمر فتحي<br><span class="xs mut">01005556677</span></td><td>روف بتراس · جاردينيا<br><span class="xs mut">التجمع الخامس · 185 م²</span></td><td><span class="mut">13 ديسمبر<br><span class="xs mut">6:00 م</span></span></td><td><span class="b">5,600,000 ج.م</span></td><td><span class="src" style="background:#EAF0FF;color:#1250F0">الموقع</span></td><td><span class="pill pg">معاينة مؤكدة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+                  <tr><td class="b" style="padding:13px 12px;direction:ltr;text-align:right">SK-2833</td><td>هدى كمال<br><span class="xs mut">01144556677</span></td><td>شقة 3 غرف · سوديك<br><span class="xs mut">التجمع الخامس · 150 م²</span></td><td class="mut">13 ديسمبر<br><span class="xs mut">11:00 ص</span></td><td class="b">4,850,000 ج.م</td><td><span class="src" style="background:#E7F9F1;color:#00875F">واتساب</span></td><td><span class="pill pg">معاينة مؤكدة</span></td><td><span class="xs" style="color:var(--green);font-weight:600">تفاصيل</span></td></tr>
+        </table>
+        </div>
+        <div class="row between" style="margin-top:11px"><div class="xs mut">عرض 1 إلى 10 من 126</div><div class="row gap6"><div class="chip" style="height:30px;font-size:11px">السابق</div><div class="chip act" style="height:30px;font-size:11px">1</div><div class="chip" style="height:30px;font-size:11px">2</div><div class="chip" style="height:30px;font-size:11px">3</div><div class="chip" style="height:30px;font-size:11px">التالي</div></div></div>
+      </div>
+
+      <div class="od">
+        <div class="row between"><div class="b" style="font-size:13px">طلب SK-2841</div><span class="pill pg">معاينة مؤكدة</span></div>
+        <div class="xs mut" style="margin-top:3px">أُنشئ 16 ديسمبر · 10:12 ص</div>
+        <div class="dash" style="margin:11px 0"></div>
+        <div class="row gap10"><div style="width:38px;height:38px;border-radius:12px;background:#E8F2EE;display:grid;place-items:center;color:var(--green);font-size:11px;font-weight:700">MG</div><div><div class="b" style="font-size:12px">محمد غانم أحمد</div><div class="xs mut">01012345678 · mo@example.com</div></div></div>
+        <div class="dash" style="margin:11px 0"></div>
+        <div class="xs mut">الوحدة</div>
+        <div class="b" style="font-size:12px;margin-top:3px">شقة 3 غرف · كمبوند بالم هيلز</div>
+        <div class="xs mut" style="margin-top:2px">التجمع الخامس · 160 م² · الدور الثالث</div>
+        <div class="row between" style="margin-top:8px"><span class="xs mut">المعاينة</span><span class="xs b">16 ديسمبر · 11:00 ص</span></div>
+        <div class="row between" style="margin-top:5px"><span class="xs mut">المستشار</span><span class="xs b">أحمد سليم</span></div>
+        <div class="row between" style="margin-top:5px"><span class="xs mut">مصدر الطلب</span><span class="xs b">PWA · صفحة الوحدة</span></div>
+        <div class="dash" style="margin:11px 0"></div>
+        <div class="row between"><span class="xs mut">سعر الوحدة</span><span class="xs">4,200,000 ج.م</span></div>
+        <div class="row between" style="margin-top:5px"><span class="xs mut">سعر المتر</span><span class="xs">26,250 ج.م</span></div>
+        <div class="row between" style="margin-top:7px"><span class="b" style="font-size:12px">المطلوب</span><span class="b" style="font-size:13px">معاينة مجانية</span></div>
+        <div class="dash" style="margin:11px 0"></div>
+        <div class="tl"><div class="dot"></div><div><div class="xs b">تم إنشاء الطلب</div><div class="xs mut">16 ديسمبر · 10:12 ص</div></div></div>
+        <div class="tl"><div class="dot"></div><div><div class="xs b">تم تعيين المستشار</div><div class="xs mut">16 ديسمبر · 10:20 ص</div></div></div>
+        <div class="tl" style="margin-bottom:12px"><div class="dot off"></div><div><div class="xs b" style="color:#9AA39F">تذكير للعميل قبل الموعد</div><div class="xs mut">16 ديسمبر · 10:00 ص</div></div></div>
+        <div class="row gap8"><div style="flex:1;height:38px;border-radius:11px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600">تعيين مستشار</div><div style="flex:1;height:38px;border-radius:11px;border:1.4px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:600">اتصال</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- NEW. ADD PRODUCT -->
+<section class="scr" id="prod">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5h-3V21h-5v-6H11v6H6V10.5H3L12 3z"/></svg></span>سُكنى</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نظرة عامة</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>الطلبات والمعاينات</div>
+    <div class="mi on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>الوحدات</div>
+    <div class="mi" data-season><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12.2V5a2 2 0 012-2h7.2a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="7.6" cy="7.6" r="1.5"/></svg>المواسم والخصومات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>العملاء والمستشارين</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6h7v14M13 20V9h7v11"/></svg>المشاريع والمناطق</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9 2 2 0 11-2.8 2.8 1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2 2 2 0 11-2.8-2.8A1.7 1.7 0 003 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9 2 2 0 112.8-2.8A1.7 1.7 0 0010 4.2a2 2 0 114 0 1.7 1.7 0 002.9 1.2 2 2 0 112.8 2.8A1.7 1.7 0 0021 11a2 2 0 110 4z"/></svg>الإعدادات</div>
+    <div class="foot"><div class="b" style="font-size:11.5px">أحمد سليم · مدير</div><div class="xs" style="color:#A9C4B8;margin-top:3px;line-height:1.7">9 معاينات مؤكدة بكرة · 2 محتاجة تأكيد</div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><div class="h1" style="font-size:18px">إضافة وحدة</div><div class="xs mut">مسودة جديدة · لسه منشورة</div></div>
+      <div class="row gap10"><div style="height:36px;padding:0 14px;border-radius:11px;background:#F2F5FA;display:flex;align-items:center;font-size:11.5px;color:#5A6480">حفظ كمسودة</div><div style="height:36px;padding:0 16px;border-radius:11px;background:linear-gradient(140deg,#2C7A62,#1F5E4B);color:#fff;display:flex;align-items:center;font-size:11.5px;font-weight:700">نشر الوحدة</div></div>
+    </div>
+    <div class="body" style="display:flex;gap:14px">
+      <div style="flex:1;overflow:hidden;display:flex;flex-direction:column;gap:11px">
+        <div class="panel" style="padding:13px 16px">
+          <div class="row between"><div class="b" style="font-size:12.5px">الصور</div><div class="xs mut">أول صورة هي الرئيسية · JPG أو PNG حتى 5 ميجا</div></div>
+          <div class="row gap10" style="margin-top:11px"><div class="pimg" style="background-image:url(assets/apt1.jpg)"></div><div class="pimg" style="background-image:url(assets/living1.jpg)"></div><div class="pimg" style="background-image:url(assets/balcony1.jpg)"></div><div class="pimg add">+<br>إضافة صورة</div><div class="xs mut" style="margin-right:6px;line-height:1.8">اسحب الصور هنا<br>أو اضغط للاختيار</div></div>
+        </div>
+        <div class="panel" style="padding:13px 16px">
+          <div class="b" style="font-size:12.5px;margin-bottom:11px">البيانات الأساسية</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:11px">
+            <div style="grid-column:1/-1"><div class="lab2">الاسم</div><div class="fld">شقة 3 غرف · بالم هيلز</div></div>
+            <div style="grid-column:1/-1"><div class="lab2">الوصف</div><div class="ta">شقة 160 م² بالتقسيط، 3 غرف وريسبشن كبير ومطبخ مجهز، جاهزة للتسليم.</div></div>
+            <div><div class="lab2">السعر</div><div class="fld"><span class="b">4,200,000 ج.م</span><span class="xs mut">ج.م</span></div></div>
+            <div><div class="lab2">السعر قبل الخصم</div><div class="fld ph">4,600,000 ج.م</div></div>
+            <div><div class="lab2">القسم</div><div class="fld">بيع<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#95A0B8" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></div></div>
+            <div><div class="lab2">المخزون / المتاح</div><div class="fld"><span class="b">5 وحدات</span><span class="xs mut">متاح للحجز</span></div></div>
+            <div style="grid-column:1/-1"><div class="lab2">نوع الوحدة</div><div class="seg"><div class="s on">شقة</div><div class="s">دوبلكس</div><div class="s">روف</div><div class="s">فيلا</div></div></div>
+          </div>
+        </div>
+        <div class="panel" style="padding:13px 16px">
+          <div class="row between"><div class="b" style="font-size:12.5px">جدولة خصم أو موسم</div><div class="row gap8"><div class="xs mut">يظهر تلقائي في وقته</div><div class="sw" style="background:#1F5E4B"></div></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-top:11px">
+            <div><div class="lab2">من تاريخ</div><div class="fld"><span>18 ديسمبر 2026</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#95A0B8" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
+            <div><div class="lab2">إلى تاريخ</div><div class="fld"><span>31 ديسمبر 2026</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#95A0B8" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></div></div>
+            <div><div class="lab2">نسبة الخصم</div><div class="fld"><span class="b">15%</span><span class="xs mut">خصم موسم</span></div></div>
+          </div>
+          <div class="xs mut" style="margin-top:9px">هيتفعّل الخصم تلقائي من 18 ديسمبر ويرجع للسعر الأصلي 31 ديسمبر · تقدر توقف الجدولة في أي وقت.</div>
+        </div>
+      </div>
+      <div style="width:326px;flex:0 0 auto;display:flex;flex-direction:column;gap:11px">
+        <div class="panel" style="padding:13px 16px">
+          <div class="b" style="font-size:12.5px;margin-bottom:10px">معاينة الكارت</div>
+          <div class="prev">
+            <div style="height:146px;background:url(assets/living1.jpg) center/cover;position:relative"><span class="src" style="position:absolute;top:10px;left:10px;background:#fff;color:#1F5E4B;font-size:10px">وفّر 9%</span></div>
+            <div style="padding:12px">
+              <div class="b" style="font-size:13px">شقة 3 غرف · بالم هيلز</div>
+              <div class="xs mut" style="margin-top:4px">التجمع الخامس · 160 م² · للبيع</div>
+              <div class="row between" style="margin-top:10px"><div><div class="xs mut" style="text-decoration:line-through">4,600,000 ج.م</div><div class="b" style="font-size:15px;">4,200,000 ج.م</div></div><div class="pill s" style="background:#E8F1EC;color:#1F5E4B">متاح</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="padding:13px 16px">
+          <div class="b" style="font-size:12.5px;margin-bottom:9px">ملخص</div>
+          <div class="row between" style="font-size:11px;margin-bottom:7px"><span class="mut">الحالة</span><span class="pill s" style="background:#FFF3E0;color:#B26B00">مسودة</span></div>
+          <div class="row between" style="font-size:11px;margin-bottom:7px"><span class="mut">يظهر في</span><span class="b">18 ديسمبر 2026</span></div>
+          <div class="row between" style="font-size:11px;margin-bottom:7px"><span class="mut">الخصم</span><span class="b">15% · 14 يوم</span></div>
+          <div class="row between" style="font-size:11px"><span class="mut">الصور</span><span class="b">3 صور</span></div>
+        </div>
+        <div class="panel" style="padding:13px 16px;background:#E8F1EC;box-shadow:none">
+          <div class="xs" style="color:#1F5E4B;line-height:1.9">أي أوردر جاي من واتساب على رقم المتجر بيتسجل هنا تلقائي بنفس الشكل، ومش محتاج تدخل يدوي.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEW. TRASH -->
+<section class="scr" id="trash">
+  <aside class="side">
+    <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5h-3V21h-5v-6H11v6H6V10.5H3L12 3z"/></svg></span>سُكنى</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نظرة عامة</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>الطلبات والمعاينات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>الوحدات</div>
+    <div class="mi" data-season><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12.2V5a2 2 0 012-2h7.2a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="7.6" cy="7.6" r="1.5"/></svg>المواسم والخصومات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>العملاء والمستشارين</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6h7v14M13 20V9h7v11"/></svg>المشاريع والمناطق</div>
+    <div class="mi on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5h6v2M6 7l1 14h10l1-14"/></svg>سلة المحذوفات</div><div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9 2 2 0 11-2.8 2.8 1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2 2 2 0 11-2.8-2.8A1.7 1.7 0 003 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9 2 2 0 112.8-2.8A1.7 1.7 0 0010 4.2a2 2 0 114 0 1.7 1.7 0 002.9 1.2 2 2 0 112.8 2.8A1.7 1.7 0 0021 11a2 2 0 110 4z"/></svg>الإعدادات</div>
+    <div class="foot"><div class="b" style="font-size:11.5px">أحمد سليم · مدير</div><div class="xs" style="color:#A9C4B8;margin-top:3px;line-height:1.7">9 معاينات مؤكدة بكرة · 2 محتاجة تأكيد</div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><div class="h1" style="font-size:18px">سلة المحذوفات</div><div class="xs mut">أي حذف بيروح هنا · بيتمسح نهائياً بعد 30 يوم · الاسترجاع متاح قبل كده</div></div>
+      <div class="row gap10"><div style="height:36px;padding:0 14px;border-radius:11px;background:#F2F5FA;display:flex;align-items:center;font-size:11.5px;color:#5A6480;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>ابحث في المحذوفات</div><div style="height:36px;padding:0 14px;border-radius:11px;background:#FFF1F0;color:#C0392B;display:flex;align-items:center;font-size:11.5px;font-weight:700">تفريغ السلة</div></div>
+    </div>
+    <div class="body">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:700px">
+        <div class="kpi"><div class="t">عناصر في السلة</div><div class="n">14</div><div class="d mut">آخر 30 يوم</div></div>
+        <div class="kpi"><div class="t">هتتحذف خلال 7 أيام</div><div class="n">3</div><div class="d down">محتاجة قرار</div></div>
+        <div class="kpi"><div class="t">استرجعت آخر 30 يوم</div><div class="n">9</div><div class="d up">↑ رجعت للمتجر</div></div>
+      </div>
+      <div class="row gap8" style="margin:14px 0 11px"><div class="chip act">الكل · 14</div><div class="chip">وحدة · 8</div><div class="chip">أقسام · 2</div><div class="chip">عروض · 4</div></div>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <table>
+          <tr><th style="padding:11px 12px">العنصر</th><th>النوع</th><th>حُذف بواسطة</th><th>تاريخ الحذف</th><th>المتبقي</th><th>إجراءات</th></tr>
+          <tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/apt1.jpg)"></div><span class="b" style="font-size:11.5px">شقة 3 غرف · بالم هيلز</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">محمد غانم</td><td class="mut">16 ديسمبر</td><td><span class="pill s" style="background:#FFF1F0;color:#C0392B">متبقي 3 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/apt2.jpg)"></div><span class="b" style="font-size:11.5px">روف بزنس · جاردينيا</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">سارة عبد الله</td><td class="mut">15 ديسمبر</td><td><span class="pill s" style="background:#FFF1F0;color:#C0392B">متبقي 7 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/apt3.jpg)"></div><span class="b" style="font-size:11.5px">شقة 2 غرف · ميفيدا</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">أحمد سمير</td><td class="mut">14 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 12 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/villa1.jpg)"></div><span class="b" style="font-size:11.5px">فيلا الشيخ زايد</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">نورهان فؤاد</td><td class="mut">13 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 18 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/living1.jpg)"></div><span class="b" style="font-size:11.5px">شقة سوديك · التجمع</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">خالد منصور</td><td class="mut">12 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 23 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/terrace1.jpg)"></div><span class="b" style="font-size:11.5px">مشروع جاردينيا</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">مشروع</span></td><td class="mut">هبة صلاح</td><td class="mut">11 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 26 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/balcony1.jpg)"></div><span class="b" style="font-size:11.5px">عرض إيجار سكني</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">عرض</span></td><td class="mut">منى حسن</td><td class="mut">10 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 28 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr><tr><td style="padding:10px 12px"><div class="row gap10"><div class="thmb" style="background-image:url(assets/villa2.jpg)"></div><span class="b" style="font-size:11.5px">تاون هاوس ماونتن فيو</span></div></td><td><span class="pill s" style="background:#E8F1EC;color:#1F5E4B">وحدة</span></td><td class="mut">عمر فتحي</td><td class="mut">9 ديسمبر</td><td><span class="pill s" style="background:#FFF3E0;color:#B26B00">متبقي 29 يوم</span></td><td><div class="row gap6"><span class="act1" style="background:#E7F9F1;color:#00875F">استرجاع</span><span class="act1" style="background:#FFF1F0;color:#C0392B">حذف نهائي</span></div></td></tr>
+        </table>
+      </div>
+      <div class="row between" style="margin-top:10px"><div class="xs mut">عرض 1 إلى 8 من 14</div><div class="xs mut">بيتمسح نهائياً بعد 30 يوم من تاريخ الحذف</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEASONS -->
+<section class="scr" id="season">
+<aside class="side">
+    <div class="logo"><span class="mark"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5h-3V21h-5v-6H11v6H6V10.5H3L12 3z"/></svg></span>سُكنى</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg>نظرة عامة</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11a2 2 0 01-2 2H6a2 2 0 01-2-2V8z"/><path d="M8 8V6a4 4 0 018 0v2"/></svg>الطلبات والمعاينات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>الوحدات</div>
+    <div class="mi on" data-season><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0l-7-7A2 2 0 013 12.2V5a2 2 0 012-2h7.2a2 2 0 011.4.6l7 7a2 2 0 010 2.8z"/><circle cx="7.6" cy="7.6" r="1.5"/></svg>المواسم والخصومات</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>العملاء والمستشارين</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V6h7v14M13 20V9h7v11"/></svg>المشاريع والمناطق</div>
+    <div class="mi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9 2 2 0 11-2.8 2.8 1.7 1.7 0 00-2.9 1.2 2 2 0 11-4 0 1.7 1.7 0 00-2.9-1.2 2 2 0 11-2.8-2.8A1.7 1.7 0 003 15a2 2 0 110-4 1.7 1.7 0 001.2-2.9 2 2 0 112.8-2.8A1.7 1.7 0 0010 4.2a2 2 0 114 0 1.7 1.7 0 002.9 1.2 2 2 0 112.8 2.8A1.7 1.7 0 0021 11a2 2 0 110 4z"/></svg>الإعدادات</div>
+    <div class="foot"><div class="b" style="font-size:11.5px">صلاحيات</div><div class="xs" style="color:#A9C4B8;margin-top:3px;line-height:1.7">أنت مدير · 6 مستشارين في الفريق</div></div>
+  </aside>
+  <div class="main">
+    <div class="top">
+      <div><div class="h1" style="font-size:18px">المواسم والخصومات</div><div class="xs mut">6 حملات · الخصم بيتفعل وبيقف لوحده في الميعاد</div></div>
+      <div class="row gap10"><div style="height:36px;padding:0 14px;border-radius:11px;background:#F2F0EC;display:flex;align-items:center;font-size:11.5px;color:#6E7773;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>ابحث برقم الطلب أو اسم العميل</div><div style="height:36px;padding:0 14px;border-radius:11px;border:1.4px solid var(--line);display:flex;align-items:center;font-size:11.5px;font-weight:600">تصدير Excel</div></div>
+    </div>
+    <div class="body" style="padding:16px 26px 16px;display:flex;flex-direction:column;height:830px">
+      <div class="row between" style="margin-bottom:12px;flex:0 0 auto">
+        <div class="row gap8">
+          <span class="pill" style="background:#E7F1EC;color:var(--green2);height:30px;padding:0 12px;border-radius:10px;font-size:11.5px">الحملات</span>
+          <span class="chip" style="height:30px;font-size:11px">الكل 6</span>
+          <span class="chip" style="height:30px;font-size:11px">نشطة 3</span>
+          <span class="chip" style="height:30px;font-size:11px">قادمة 2</span>
+          <span class="chip" style="height:30px;font-size:11px">منتهية 1</span>
+        </div>
+        <div class="xs mut">النهاردة الأربعاء 16 ديسمبر 2026 · الخصم بيتطبق على السعر المعروض</div>
+      </div>
+
+      <div style="display:flex;gap:14px;flex:1;overflow:hidden">
+        <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;height:100%;min-height:0">
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">خصم الكاش</div>
+            <div class="per">10 ديسمبر → 25 ديسمبر 2026</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:var(--green2);direction:ltr">10%</div>
+            <div class="pill g" style="margin-top:5px;height:20px;font-size:9.5px">نشط</div>
+          </div>
+        </div>
+        <div class="bar"><i style="width:44%;background:var(--green2)"></i></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>اليوم 7 من 16</span><span>44% من الفترة</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">22 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">8,420,000 ج.م</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/apt1.jpg)"></div><div class="im" style="background-image:url(assets/living1.jpg)"></div><div class="im" style="background-image:url(assets/villa1.jpg)"></div><div class="more">+8</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:var(--green2)">تعديل</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">عروض رأس السنة</div>
+            <div class="per">12 ديسمبر → 31 ديسمبر 2026</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:var(--green2);direction:ltr">20%</div>
+            <div class="pill g" style="margin-top:5px;height:20px;font-size:9.5px">نشط</div>
+          </div>
+        </div>
+        <div class="bar"><i style="width:25%;background:var(--green2)"></i></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>اليوم 5 من 20</span><span>25% من الفترة</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">14 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">5,180,000 ج.م</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/apt2.jpg)"></div><div class="im" style="background-image:url(assets/living2.jpg)"></div><div class="im" style="background-image:url(assets/balcony1.jpg)"></div><div class="more">+11</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:var(--green2)">تعديل</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">إيجار المصيف</div>
+            <div class="per">20 ديسمبر 2026 → 10 يناير 2027</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:var(--green2);direction:ltr">15%</div>
+            <div class="pill b" style="margin-top:5px;height:20px;font-size:9.5px">قادم</div>
+          </div>
+        </div>
+        <div class="bar dash"></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>يبدأ خلال 4 أيام</span><span>20 ديسمبر</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">متوقع 30 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">—</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/apt3.jpg)"></div><div class="im" style="background-image:url(assets/terrace1.jpg)"></div><div class="im" style="background-image:url(assets/kitchen1.jpg)"></div><div class="more">+5</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:var(--green2)">تعديل</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">موسم الصيف</div>
+            <div class="per">1 يونيو → 31 أغسطس 2027</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:var(--green2);direction:ltr">18%</div>
+            <div class="pill b" style="margin-top:5px;height:20px;font-size:9.5px">قادم</div>
+          </div>
+        </div>
+        <div class="bar dash"></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>يبدأ خلال 167 يوم</span><span>1 يونيو</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">متوقع 48 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">—</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/villa2.jpg)"></div><div class="im" style="background-image:url(assets/terrace1.jpg)"></div><div class="im" style="background-image:url(assets/bed1.jpg)"></div><div class="more">+7</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:var(--green2)">تعديل</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">الجمعة البيضاء</div>
+            <div class="per">27 نوفمبر → 30 نوفمبر 2026</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:#9AA3B7;direction:ltr">25%</div>
+            <div class="pill n" style="margin-top:5px;height:20px;font-size:9.5px">منتهي</div>
+          </div>
+        </div>
+        <div class="bar"><i style="width:100%;background:var(--green2)"></i></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>خلصت 30 نوفمبر</span><span>100% من الفترة</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">31 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">12,640,000 ج.م</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/apt1.jpg)"></div><div class="im" style="background-image:url(assets/kitchen2.jpg)"></div><div class="im" style="background-image:url(assets/bed2.jpg)"></div><div class="more">+9</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:#9AA3B7">تكرار</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="row between" style="align-items:flex-start">
+          <div>
+            <div class="b" style="font-size:13px">عروض سبتمبر</div>
+            <div class="per">1 سبتمبر → 30 سبتمبر 2026</div>
+          </div>
+          <div style="text-align:left">
+            <div style="font-size:19px;font-weight:700;color:#9AA3B7;direction:ltr">12%</div>
+            <div class="pill n" style="margin-top:5px;height:20px;font-size:9.5px">منتهي</div>
+          </div>
+        </div>
+        <div class="bar"><i style="width:100%;background:var(--green2)"></i></div>
+        <div class="row between xs mut" style="margin-top:6px"><span>خلصت 30 سبتمبر</span><span>100% من الفترة</span></div>
+        <div class="row between" style="margin-top:11px;padding-top:9px;border-top:1px dashed #EDF0F7">
+          <div><div class="xs mut">مبيعات الحملة</div><div class="b" style="font-size:12px;margin-top:3px">18 طلب</div></div>
+          <div style="text-align:left"><div class="xs mut">إيراد الحملة</div><div class="b" style="font-size:12px;margin-top:3px">6,120,000 ج.م</div></div>
+        </div>
+        <div class="th"><div class="im" style="background-image:url(assets/apt2.jpg)"></div><div class="im" style="background-image:url(assets/living1.jpg)"></div><div class="im" style="background-image:url(assets/balcony1.jpg)"></div><div class="more">+4</div>
+          <div class="row gap10" style="margin-inline-start:auto">
+            <span class="xs b" style="color:#9AA3B7">تكرار</span>
+            <span class="xs mut">إيقاف</span>
+          </div>
+        </div>
+      </div>
+        </div>
+
+        <div class="panel" style="width:346px;flex:0 0 auto;padding:16px;height:fit-content">
+          <div class="row between"><div class="b" style="font-size:13.5px">جدولة خصم جديد</div>
+            <div class="pill n" style="height:20px;font-size:9.5px">مسودة</div></div>
+          <div class="xs mut" style="margin-top:3px;line-height:1.7">الحملة بتظهر لوحدها في المتجر أول ما ميعادها يبدأ</div>
+
+          <div style="margin-top:13px">
+            <div class="xs mut" style="margin-bottom:5px">اسم الحملة</div>
+            <div class="fld" style="justify-content:flex-start"><span class="b">عروض يناير</span></div>
+          </div>
+          <div style="margin-top:10px">
+            <div class="xs mut" style="margin-bottom:5px">نسبة الخصم</div>
+            <div class="fld" style="justify-content:flex-start;gap:6px"><span class="b" style="font-size:13px">15%</span><span class="xs mut">على السعر</span></div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <div style="flex:1"><div class="xs mut" style="margin-bottom:5px">من تاريخ</div>
+              <div class="fld" style="padding:0 10px;font-size:10.5px">18 ديسمبر 2026</div></div>
+            <div style="flex:1"><div class="xs mut" style="margin-bottom:5px">إلى تاريخ</div>
+              <div class="fld" style="padding:0 10px;font-size:10.5px">31 ديسمبر 2026</div></div>
+          </div>
+
+          <div class="row between" style="margin-top:13px;background:#F7F9FD;border-radius:12px;padding:10px 11px">
+            <div><div class="b" style="font-size:11.5px">يظهر تلقائي في المواعيد</div>
+              <div class="xs mut" style="margin-top:2px">يتفعل 12:00 ص · يقف 11:59 م</div></div>
+            <div class="sw" style="background:var(--green2)"><i style="inset-inline-start:2px"></i></div>
+          </div>
+
+          <div class="xs mut" style="margin:13px 0 6px">منتجات مستثناة من الخصم</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px"><div class="excl">بالم هيلز 3 غرف</div><div class="excl">فيلا الساحل</div><div class="excl">روف التجمع</div>
+            <div class="excl" style="background:#E7F1EC;color:var(--green2)">+ إضافة</div>
+          </div>
+
+          <div class="xs" style="margin-top:12px;color:#6B7691;line-height:1.8;background:#F7F9FD;border-radius:12px;padding:10px 11px">
+            السعر القديم بيتشطب جنب الجديد، والحملة بتتشال لوحدها بعد تاريخ النهاية.
+          </div>
+
+          <div class="row gap8" style="margin-top:13px">
+            <div class="btn" style="flex:1;height:42px;font-size:12.5px;border-radius:12px;background:var(--green2);box-shadow:none">جدولة الخصم</div>
+            <div class="btn ghost" style="height:42px;padding:0 16px;font-size:12px;border-radius:12px">إلغاء</div>
+          </div>
+          <div class="row between xs mut" style="margin-top:11px"><span>3 نشطة · 2 قادمة · 1 منتهية</span><span>آخر تعديل 12:04 م</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+var id = location.hash.slice(1);
+var all = document.querySelectorAll('.scr');
+all.forEach(function(s){ if(s.id === id) s.classList.add('on'); });
+if(!document.querySelector('.scr.on')) all[0].classList.add('on');
+</script>
+</body></html>
