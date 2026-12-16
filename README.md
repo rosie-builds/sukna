@@ -28,7 +28,7 @@ PWA للعقارات (بيع وإيجار): بحث بفلاتر، خريطة، �
 
 ### الملفات
 
-- `index.html` — الصفحة الرئيسية + شاشات الموقع (موبايل 390×844) — الشاشات: home · results · map
+- `index.html` — شِل عرض المتجر (فون ٣٩٠×٨٤٤) · `mobile.html` — الصفحة الرئيسية + شاشات الموقع (موبايل 390×844) — الشاشات: home · results · map
 - `booking.html` — شاشات الحجز والدفع (موبايل 390×844) — الشاشات: details · booking
 - `site-desktop.html` — نسخة الديسكتوب (1440×900) — الشاشات: dhome · dresults
 - `admin.html` — لوحة التحكم (1440×900) — الشاشات: admin · orders · prod · trash · season
@@ -39,8 +39,8 @@ PWA للعقارات (بيع وإيجار): بحث بفلاتر، خريطة، �
 
 ### التشغيل
 
-افتح `index.html` في المتصفح مباشرة. كل ملف فيه أكتر من شاشة؛ الشاشة اللي تظهر بتتحدد بالـhash، مثال:
-`index.html#home` · `admin.html#orders` · `admin.html#season`
+افتح `mobile.html` في المتصفح مباشرة. كل ملف فيه أكتر من شاشة؛ الشاشة اللي تظهر بتتحدد بالـhash، مثال:
+`mobile.html#home` · `admin.html#orders` · `admin.html#season`
 
 ### الحقوق
 
